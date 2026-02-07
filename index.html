@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question 💕</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <!-- Main Question Section -->
+    <section class="question-section" id="questionSection">
+        <div class="envelope-container">
+            <div class="envelope">
+                <div class="envelope-flap"></div>
+                <div class="letter">
+                    <div class="letter-content">
+                        <h1 class="title">Hey Beautiful! 💝</h1>
+                        <p class="subtitle">I have a very important question...</p>
+                        <h2 class="main-question">Will You Be My Valentine?</h2>
+                        
+                        <div class="cupid-arrow">
+                            <span>💘</span>
+                        </div>
+                        
+                        <div class="buttons-container">
+                            <button class="btn btn-yes" id="yesBtn">
+                                <span class="btn-text">Yes! 💖</span>
+                                <span class="btn-hearts">💕</span>
+                            </button>
+                            <button class="btn btn-no" id="noBtn">
+                                <span class="btn-text">No</span>
+                            </button>
+                        </div>
+                        
+                        <p class="hint-message" id="hintMessage"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Boarding Pass Section -->
+    <section class="boarding-pass-section hidden" id="boardingPassSection">
+        <div class="celebration-overlay" id="celebrationOverlay"></div>
+        
+        <h1 class="success-title">She Said Yes! 🎉💖</h1>
+        
+        <div class="boarding-pass">
+            <div class="boarding-pass-left">
+                <div class="airline-header">
+                    <div class="airline-logo">💕</div>
+                    <div class="airline-name">
+                        <span class="airline-title">Love Airlines</span>
+                        <span class="airline-subtitle">First Class Romance</span>
+                    </div>
+                </div>
+                
+                <div class="boarding-info">
+                    <div class="info-row">
+                        <div class="info-block">
+                            <span class="info-label">Passenger</span>
+                            <span class="info-value passenger-name">My Valentine 💝</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-row">
+                        <div class="info-block">
+                            <span class="info-label">From</span>
+                            <span class="info-value">Ordinary Day</span>
+                        </div>
+                        <div class="flight-icon">✈️</div>
+                        <div class="info-block">
+                            <span class="info-label">To</span>
+                            <span class="info-value">Magical Evening</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-row">
+                        <div class="info-block">
+                            <span class="info-label">Date</span>
+                            <span class="info-value highlight">14 Feb 2026</span>
+                        </div>
+                        <div class="info-block">
+                            <span class="info-label">Boarding Time</span>
+                            <span class="info-value highlight">10:00 PM IST</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-row">
+                        <div class="info-block full-width">
+                            <span class="info-label">Experience</span>
+                            <span class="info-value movie-title">🎬 Classic Love Story Movie Night 🎬</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-row">
+                        <div class="info-block">
+                            <span class="info-label">Duration</span>
+                            <span class="info-value">2 Hours</span>
+                        </div>
+                        <div class="info-block">
+                            <span class="info-label">Seats</span>
+                            <span class="info-value">Cozy for 2 💑</span>
+                        </div>
+                        <div class="info-block">
+                            <span class="info-label">Class</span>
+                            <span class="info-value">VIP Romance</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="boarding-footer">
+                    <div class="footer-hearts">💕 💖 💕</div>
+                    <span class="footer-text">This ticket grants unlimited virtual love & togetherness</span>
+                </div>
+            </div>
+            
+            <div class="boarding-pass-divider">
+                <div class="divider-circles top"></div>
+                <div class="divider-line"></div>
+                <div class="divider-circles bottom"></div>
+            </div>
+            
+            <div class="boarding-pass-right">
+                <div class="stub-header">
+                    <span class="stub-airline">Love Airlines</span>
+                    <span class="stub-class">💕 VIP 💕</span>
+                </div>
+                
+                <div class="stub-info">
+                    <div class="stub-row">
+                        <span class="stub-label">Date</span>
+                        <span class="stub-value">14 FEB</span>
+                    </div>
+                    <div class="stub-row">
+                        <span class="stub-label">Time</span>
+                        <span class="stub-value">10 PM</span>
+                    </div>
+                    <div class="stub-row">
+                        <span class="stub-label">Seat</span>
+                        <span class="stub-value">❤️ + ❤️</span>
+                    </div>
+                </div>
+                
+                <div class="barcode">
+                    <div class="barcode-lines"></div>
+                    <span class="barcode-text">LOVE-2026-VALENTINE</span>
+                </div>
+                
+                <div class="qr-code">
+                    <div class="qr-pattern"></div>
+                </div>
+            </div>
+        </div>
+        
+        <p class="final-message">Can't wait for our special virtual date! 💖</p>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

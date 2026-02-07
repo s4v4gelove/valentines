@@ -1,0 +1,853 @@
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-pink: #ff6b9d;
+    --deep-pink: #ff4081;
+    --light-pink: #ffc1d4;
+    --soft-pink: #fff0f5;
+    --rose-gold: #e8a4b8;
+    --deep-red: #d32f2f;
+    --warm-white: #fff9fb;
+    --gold: #ffd700;
+    --shadow-pink: rgba(255, 107, 157, 0.3);
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fff0f5 0%, #ffe4ec 50%, #ffd6e7 100%);
+}
+
+/* Floating Hearts Background */
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    font-size: 20px;
+    animation: floatHeart linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Question Section */
+.question-section {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* Envelope Container */
+.envelope-container {
+    perspective: 1000px;
+}
+
+.envelope {
+    position: relative;
+    width: 500px;
+    max-width: 90vw;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 250px solid transparent;
+    border-right: 250px solid transparent;
+    border-bottom: 60px solid var(--rose-gold);
+    z-index: -1;
+    filter: drop-shadow(0 -5px 10px rgba(0,0,0,0.1));
+}
+
+.letter {
+    background: white;
+    border-radius: 20px;
+    padding: 40px 30px;
+    box-shadow: 
+        0 20px 60px rgba(255, 107, 157, 0.3),
+        0 0 0 1px rgba(255, 107, 157, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.letter::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary-pink), var(--deep-pink), var(--primary-pink));
+}
+
+.letter::after {
+    content: '💌';
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 30px;
+    opacity: 0.3;
+}
+
+.letter-content {
+    text-align: center;
+}
+
+.title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: var(--deep-pink);
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(255, 107, 157, 0.2);
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #888;
+    margin-bottom: 25px;
+    font-weight: 300;
+}
+
+.main-question {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: #333;
+    margin-bottom: 20px;
+    line-height: 1.3;
+    background: linear-gradient(135deg, var(--deep-pink), var(--deep-red));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.cupid-arrow {
+    font-size: 3rem;
+    margin: 20px 0;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Buttons */
+.buttons-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+    min-height: 80px;
+    align-items: center;
+    position: relative;
+}
+
+.btn {
+    padding: 15px 45px;
+    font-size: 1.2rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-yes {
+    background: linear-gradient(135deg, var(--primary-pink), var(--deep-pink));
+    color: white;
+    box-shadow: 0 10px 30px var(--shadow-pink);
+}
+
+.btn-yes:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 40px var(--shadow-pink);
+}
+
+.btn-yes .btn-hearts {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.btn-yes:hover .btn-hearts {
+    opacity: 1;
+    animation: heartBurst 0.5s ease-out;
+}
+
+@keyframes heartBurst {
+    0% { transform: translate(-50%, -50%) scale(0); }
+    50% { transform: translate(-50%, -50%) scale(1.5); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+.btn-no {
+    background: linear-gradient(135deg, #ccc, #999);
+    color: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.2s ease;
+}
+
+.btn-no:hover {
+    background: linear-gradient(135deg, #bbb, #888);
+}
+
+.btn-no.moving {
+    position: absolute;
+}
+
+.btn-no.hiding {
+    animation: shrinkIntoYes 0.8s ease-in-out forwards;
+}
+
+@keyframes shrinkIntoYes {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(0.5);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+}
+
+.hint-message {
+    margin-top: 25px;
+    font-size: 1rem;
+    color: var(--deep-pink);
+    font-style: italic;
+    min-height: 25px;
+    animation: fadeInMessage 0.3s ease;
+}
+
+@keyframes fadeInMessage {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Growing Yes Button */
+.btn-yes.growing {
+    animation: growButton 0.5s ease-out forwards;
+}
+
+@keyframes growButton {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1.3); }
+}
+
+/* Boarding Pass Section */
+.boarding-pass-section {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+    overflow: auto;
+}
+
+.boarding-pass-section.hidden {
+    display: none;
+}
+
+.celebration-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.success-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    color: var(--deep-pink);
+    margin-bottom: 40px;
+    text-shadow: 3px 3px 6px rgba(255, 107, 157, 0.3);
+    animation: bounceIn 0.8s ease-out;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Boarding Pass */
+.boarding-pass {
+    display: flex;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 
+        0 30px 60px rgba(0,0,0,0.15),
+        0 0 0 1px rgba(255, 107, 157, 0.2);
+    overflow: hidden;
+    max-width: 900px;
+    width: 95%;
+    animation: slideUp 0.8s ease-out 0.3s backwards;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.boarding-pass-left {
+    flex: 3;
+    padding: 30px;
+    background: linear-gradient(135deg, #fff 0%, var(--soft-pink) 100%);
+    position: relative;
+}
+
+.boarding-pass-left::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, var(--primary-pink), var(--deep-pink), var(--rose-gold), var(--deep-pink), var(--primary-pink));
+}
+
+.airline-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px dashed var(--light-pink);
+}
+
+.airline-logo {
+    font-size: 3rem;
+    margin-right: 15px;
+    animation: heartbeat 1s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.1); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.1); }
+}
+
+.airline-name {
+    display: flex;
+    flex-direction: column;
+}
+
+.airline-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--deep-pink);
+}
+
+.airline-subtitle {
+    font-size: 0.9rem;
+    color: var(--rose-gold);
+    font-weight: 500;
+}
+
+.boarding-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.info-block {
+    flex: 1;
+}
+
+.info-block.full-width {
+    flex: unset;
+    width: 100%;
+}
+
+.info-label {
+    display: block;
+    font-size: 0.75rem;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.info-value {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.info-value.highlight {
+    color: var(--deep-pink);
+    font-size: 1.3rem;
+}
+
+.info-value.passenger-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: var(--deep-pink);
+}
+
+.info-value.movie-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--deep-red);
+}
+
+.flight-icon {
+    font-size: 1.5rem;
+    animation: fly 2s ease-in-out infinite;
+}
+
+@keyframes fly {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(10px); }
+}
+
+.boarding-footer {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 2px dashed var(--light-pink);
+    text-align: center;
+}
+
+.footer-hearts {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.footer-text {
+    font-size: 0.85rem;
+    color: #888;
+    font-style: italic;
+}
+
+/* Boarding Pass Divider */
+.boarding-pass-divider {
+    width: 2px;
+    background: repeating-linear-gradient(
+        to bottom,
+        var(--light-pink) 0px,
+        var(--light-pink) 10px,
+        transparent 10px,
+        transparent 20px
+    );
+    position: relative;
+}
+
+.divider-circles {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, #fff0f5 0%, #ffe4ec 50%, #ffd6e7 100%);
+    border-radius: 50%;
+}
+
+.divider-circles.top {
+    top: -15px;
+}
+
+.divider-circles.bottom {
+    bottom: -15px;
+}
+
+/* Boarding Pass Right (Stub) */
+.boarding-pass-right {
+    flex: 1;
+    padding: 25px 20px;
+    background: linear-gradient(135deg, var(--soft-pink) 0%, white 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 180px;
+}
+
+.stub-header {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.stub-airline {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--deep-pink);
+}
+
+.stub-class {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--rose-gold);
+    margin-top: 5px;
+}
+
+.stub-info {
+    width: 100%;
+}
+
+.stub-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--light-pink);
+}
+
+.stub-label {
+    font-size: 0.7rem;
+    color: #999;
+    text-transform: uppercase;
+}
+
+.stub-value {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.barcode {
+    width: 100%;
+    margin: 15px 0;
+    text-align: center;
+}
+
+.barcode-lines {
+    height: 50px;
+    background: repeating-linear-gradient(
+        90deg,
+        #333 0px,
+        #333 2px,
+        transparent 2px,
+        transparent 4px,
+        #333 4px,
+        #333 5px,
+        transparent 5px,
+        transparent 8px,
+        #333 8px,
+        #333 10px,
+        transparent 10px,
+        transparent 11px,
+        #333 11px,
+        #333 14px,
+        transparent 14px,
+        transparent 16px
+    );
+    margin-bottom: 5px;
+}
+
+.barcode-text {
+    font-size: 0.65rem;
+    color: #666;
+    letter-spacing: 2px;
+}
+
+.qr-code {
+    width: 60px;
+    height: 60px;
+    background: white;
+    border: 2px solid #333;
+    padding: 5px;
+}
+
+.qr-pattern {
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(45deg, #333 25%, transparent 25%),
+        linear-gradient(-45deg, #333 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #333 75%),
+        linear-gradient(-45deg, transparent 75%, #333 75%);
+    background-size: 10px 10px;
+    background-position: 0 0, 0 5px, 5px -5px, -5px 0px;
+}
+
+/* Final Message */
+.final-message {
+    margin-top: 40px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--deep-pink);
+    animation: fadeIn 1s ease-out 0.8s backwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Extras Container */
+.extras-container {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.extra-card {
+    background: white;
+    padding: 20px 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(255, 107, 157, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.3s ease;
+    animation: popIn 0.5s ease-out backwards;
+}
+
+.extra-card:nth-child(1) { animation-delay: 1s; }
+.extra-card:nth-child(2) { animation-delay: 1.1s; }
+.extra-card:nth-child(3) { animation-delay: 1.2s; }
+.extra-card:nth-child(4) { animation-delay: 1.3s; }
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.extra-card:hover {
+    transform: translateY(-5px);
+}
+
+.extra-icon {
+    font-size: 2rem;
+}
+
+.extra-text {
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.2rem;
+    }
+    
+    .main-question {
+        font-size: 1.6rem;
+    }
+    
+    .boarding-pass {
+        flex-direction: column;
+    }
+    
+    .boarding-pass-divider {
+        width: 100%;
+        height: 2px;
+        background: repeating-linear-gradient(
+            to right,
+            var(--light-pink) 0px,
+            var(--light-pink) 10px,
+            transparent 10px,
+            transparent 20px
+        );
+    }
+    
+    .divider-circles {
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    
+    .divider-circles.top {
+        left: -15px;
+        top: 50%;
+    }
+    
+    .divider-circles.bottom {
+        right: -15px;
+        left: auto;
+        bottom: auto;
+        top: 50%;
+    }
+    
+    .boarding-pass-right {
+        min-width: unset;
+        padding: 20px;
+    }
+    
+    .success-title {
+        font-size: 2.5rem;
+    }
+    
+    .buttons-container {
+        gap: 15px;
+    }
+    
+    .btn {
+        padding: 12px 35px;
+        font-size: 1rem;
+    }
+    
+    .envelope-flap {
+        border-left-width: 150px;
+        border-right-width: 150px;
+        border-bottom-width: 40px;
+        top: -40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .letter {
+        padding: 25px 20px;
+    }
+    
+    .title {
+        font-size: 1.8rem;
+    }
+    
+    .main-question {
+        font-size: 1.3rem;
+    }
+    
+    .btn {
+        padding: 10px 25px;
+        font-size: 0.9rem;
+    }
+    
+    .extras-container {
+        gap: 10px;
+    }
+    
+    .extra-card {
+        padding: 15px 20px;
+    }
+}
+
+/* Sparkle effect for Yes button */
+.btn-yes::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, 
+        var(--gold), 
+        var(--primary-pink), 
+        var(--deep-pink), 
+        var(--gold));
+    border-radius: 52px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+    animation: shimmer 2s linear infinite;
+    background-size: 200% 200%;
+}
+
+@keyframes shimmer {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.btn-yes:hover::before {
+    opacity: 1;
+}
